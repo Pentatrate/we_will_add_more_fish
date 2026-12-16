@@ -18,10 +18,12 @@ times = 1
 match_indent = true
 pattern = '''love.graphics.draw(self.fish[self.caughtFish].spr,project.res.cx,project.res.cy-10,math.rad(math.sin(self.fishSiner * 0.01)*10),2,2,xOffset,yOffset)'''
 payload = '''
-if self.fish[self.caughtFish].anim then
-	self.fish[self.caughtFish].spr2:draw(project.res.cx,project.res.cy-10,math.rad(math.sin(self.fishSiner * 0.01)*10),2,2,xOffset,yOffset)
-else
-	love.graphics.draw(self.fish[self.caughtFish].spr,project.res.cx,project.res.cy-10,math.rad(math.sin(self.fishSiner * 0.01)*10),2,2,xOffset,yOffset)
+if self.fish[self.caughtFish] then
+	if self.fish[self.caughtFish].anim then
+		self.fish[self.caughtFish].spr2:draw(project.res.cx,project.res.cy-10,math.rad(math.sin(self.fishSiner * 0.01)*10),2,2,xOffset,yOffset)
+	else
+		love.graphics.draw(self.fish[self.caughtFish].spr,project.res.cx,project.res.cy-10,math.rad(math.sin(self.fishSiner * 0.01)*10),2,2,xOffset,yOffset)
+	end
 end'''
 position = "at"
 target = "states/Fishing.lua"
@@ -32,7 +34,7 @@ times = 1
 match_indent = true
 pattern = '''love.graphics.draw(self.fish[id].spr,*)'''
 payload = '''
-if self.fish[id].anim then
+if self.fish[id] and self.fish[id].anim then
 	local w, h = self.fish[id].spr:getDimensions()
 	self.fish[id].spr2:draw(x or project.res.cx, y + h / 2, 0, scale, scale, w / 2, h / 2)
 else'''
